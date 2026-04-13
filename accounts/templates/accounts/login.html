@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+
+    <form action="{% url 'login' %}" method="post">
+        {% csrf_token %}
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter email">
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Enter password">
+        <br><br>
+
+        <button type="submit">Login</button>
+
+        <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+
+    </form>
+{% endblock %}
